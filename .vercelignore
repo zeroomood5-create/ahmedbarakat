@@ -1,0 +1,9 @@
+assets
+node_modules
+.next
+.git
+tsconfig.tsbuildinfo
+Portfolio_SOP_for_Antigravity.md
+CLAUDE.md
+AGENTS.md
+scripts
