@@ -1,0 +1,119 @@
+.frame {
+  --spot-x: 50%;
+  --spot-y: 42%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  height: 100svh;
+  background: #080e13;
+  container-type: inline-size;
+}
+
+.artwork {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.scene {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: max(100%, 56.28vw);
+  width: auto;
+  aspect-ratio: 1672 / 941;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.shaded {
+  filter: brightness(.64) saturate(.22);
+}
+
+.word {
+  position: absolute;
+  inset: 58% 0 auto;
+  z-index: 1;
+  color: #d9ebf24d;
+  text-align: center;
+  font-size: 24cqw;
+  font-weight: 780;
+  line-height: 1;
+  letter-spacing: -.09em;
+  pointer-events: none;
+  user-select: none;
+}
+
+.subject {
+  z-index: 2;
+  /* Trace the head and shoulders in the landscape hero asset. */
+  clip-path: polygon(
+    38.8% 100%, 19% 100%, 22.2% 83%, 24.4% 79%, 31.3% 73.5%, 38.8% 66.4%,
+    42.3% 60.6%, 41.5% 49.3%, 39.7% 50%, 38.4% 45.7%, 38.4% 39.7%,
+    39.2% 36.1%, 39.6% 35.4%, 39.1% 27%, 40.9% 19.4%, 43.3% 14.3%,
+    46.8% 10.5%, 51.1% 10%, 54.9% 12.8%, 57.8% 19.1%, 59.2% 25.1%,
+    59.4% 34.4%, 60.6% 35.2%, 61.1% 41.7%, 60.7% 46.8%, 58.8% 49.5%,
+    58% 49%, 57.8% 59.8%, 61.2% 65.7%, 68.5% 72%, 76.7% 77.6%, 80% 85.7%, 82% 100%
+  );
+}
+
+.spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  mask-image: radial-gradient(circle clamp(100px, 16cqw, 220px) at var(--spot-x) var(--spot-y), #000 8%, #000c 48%, transparent 100%);
+  transition: opacity 180ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .frame:hover .spotlight { opacity: 1; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .shaded { filter: brightness(.84) saturate(.72); }
+}
+
+.caption {
+  position: absolute;
+  z-index: 4;
+  inset: auto clamp(16px,4vw,70px) clamp(24px,5vh,60px);
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  color: #fff;
+  text-shadow: 0 2px 10px #000;
+  pointer-events: none;
+}
+
+.caption p {
+  font-size: clamp(22px,3vw,48px);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -.045em;
+}
+
+.caption a {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  white-space: nowrap;
+  color: #fff;
+  border: 1px solid #ffffff78;
+  border-radius: 99px;
+  background: #070a0cbc;
+  font-size: 13px;
+}
+
+.caption a:hover { background: #273238; }
+.caption a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+@media (max-width: 639px) {
+  .word { inset: 10% 0 auto; font-size: 24.5cqw; }
+  .caption { bottom: clamp(48px, 7vh, 65px); }
+}
